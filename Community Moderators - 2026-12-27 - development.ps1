@@ -1,4 +1,4 @@
-# This script requires you to run: Set-ExecutionPolicy -ExecutionPolicy Bypass -Scope LocalMachine -Force ; & ".\Community Moderators - 2026-06-01 - development.ps1"
+# This script requires you to run: Set-ExecutionPolicy -ExecutionPolicy Bypass -Scope LocalMachine -Force ; & ".\Community Moderators - 2026-12-27 - development.ps1"
 # in PowerShell 5.1 or later.
 
 $ErrorActionPreference = "SilentlyContinue"
@@ -132,7 +132,7 @@ function Initialize-Git {
     [System.Boolean]$GIT_COMMAND = Test-Path -Path $env:ProgramFiles\Git\cmd\git.exe -PathType Leaf
     [System.String]$GIT_VERSION_COMMAND = git version
     [System.Version]$GIT_VERSION_CURRENT = $GIT_VERSION_COMMAND.TrimStart("git version").Split(".")[0] + "." + $GIT_VERSION_COMMAND.TrimStart("git version").Split(".")[1] + "." + $GIT_VERSION_COMMAND.TrimStart("git version").Split(".")[2]
-    [System.Version]$GIT_VERSION_MINIMUM = "2.54.0"
+    [System.Version]$GIT_VERSION_MINIMUM = "2.98.0"
     if (-not($GIT_COMMAND) -or $GIT_VERSION_CURRENT -lt $GIT_VERSION_MINIMUM) {
         Write-Host "Downloading Git..."
         if ($env:PROCESSOR_ARCHITECTURE -eq "AMD64") {
